@@ -1,0 +1,85 @@
+// login using valid username and password
+
+import { test ,expect} from '@playwright/test';
+//implementation
+test.only('TC 01-login to sauce labs with valid username and password', async ({ page }) => {
+    //launch url
+   await page.goto('https://www.saucedemo.com/');
+   //enter username
+   await page.locator("//input[@id='user-name']").fill("standard_user");
+   //enter password
+   await page.locator("//input[@name='password']").fill("secret_sauce");
+   //click on login button
+   await page.locator("//input[@type='submit']").click();
+   await page.waitForTimeout(5000);
+   //Pending Assertion
+   await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+   await page.waitForTimeout(2000);
+
+   //verifying and printing the title of the page
+   await page.locator("//span[@class='title']").isVisible();
+   console.log("Title of the page:" +await page.locator("//span[@class='title']").textContent());
+  
+   //Adding item to cart
+   await page.locator("//div[text()='Sauce Labs Backpack']").isVisible();
+   await page.locator("(//button[text()='Add to cart'])[1]").click();
+   console.log("item added to cart successfully");
+   await page.locator("//a[@class='shopping_cart_link']").click();
+   await page.waitForTimeout(5000);
+
+   //verifying and printing the title of the page after clicking on cart
+   await page.locator("//span[text()='Your Cart']").isVisible();
+   console.log("Title of the page after clicking on cart:" +await page.locator("//span[text()='Your Cart']").textContent());
+   
+   //clicking on checkout button
+   await page.locator("//button[@id='checkout']").click();
+   await page.waitForTimeout(2000);
+
+   //verifying and printing the title of the page after clicking on checkout button
+   await page.locator("//span[text()='Checkout: Your Information']").isVisible();
+   console.log("Title of the page after clicking on checkout button:" +await page.locator("//span[text()='Checkout: Your Information']").textContent());
+   await page.locator("//input[@id='first-name']").fill("Rekha");
+   await page.locator("//input[@id='last-name']").fill("Shree");
+   await page.locator("//input[@id='postal-code']").fill("560010");
+   await page.locator("//input[@id='continue']").click();
+   console.log("user details entered successfully and clicked on continue button");
+   
+   await page.locator("//span[@class='title']").isVisible();
+   console.log("Title of the page after clicking on continue button:" +await page.locator("//span[@class='title']").textContent());
+
+   await page.locator("//div[text()='Payment Information:']").isVisible();
+   console.log("Payment Information: " +await page.locator("//div[text()='Payment Information:']").textContent());
+   await page.locator("//div[text()='Shipping Information:']").isVisible();
+   console.log("Shipping Information: " +await page.locator("//div[text()='Shipping Information:']").textContent());
+   await page.locator("//button[@id='finish']").click();
+
+   await page.locator("//h2[text()='Thank you for your order!']").isVisible();
+   console.log("Title of the page after clicking on finish button:" +await page.locator("//h2[text()='Thank you for your order!']").textContent());
+   // await page.waitForTimeout(2000);  
+});
+
+test.only('TC 02-Dropdown example', async ({ page }) => {
+    //launch url
+   await page.goto('https://www.saucedemo.com/');
+   //enter username
+   await page.locator("//input[@id='user-name']").fill("standard_user");
+   //enter password
+   await page.locator("//input[@name='password']").fill("secret_sauce");
+   //click on login button
+   await page.locator("//input[@type='submit']").click();
+   await page.waitForTimeout(5000);
+   //Pending Assertion
+   await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+   await page.waitForTimeout(2000);
+
+   let dropDown= await page.locator("//select[@class='product_sort_container']");
+   await dropDown.selectOption('za');
+   await page.waitForTimeout(2000);
+   await dropDown.selectOption('az');
+   await page.waitForTimeout(2000);
+   await dropDown.selectOption('lohi');
+   await page.waitForTimeout(2000);
+   await dropDown.selectOption('hilo');
+   await page.waitForTimeout(2000);
+
+});
