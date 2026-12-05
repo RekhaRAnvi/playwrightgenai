@@ -134,5 +134,32 @@ test("TC 05- keyboard events in playwright", async ({page})=>{
    await  expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
 });
 
+test("TC 06- auto suggestive dropdown", async ({page})=>{
 
+   await page.goto("https://www.wikipedia.org/");
+   await page.locator("//input[@id='searchInput']").fill("Playwright");
+   await page.waitForTimeout(3000)
+
+   const suggestions=await page.locator("//div[@class='suggestions-dropdown']/a");
+   const count = await suggestions.count();
+   console.log("Total number of suggestions are "+ count);
+
+   const expectedText="Playwright (software)End-to-end testing framework"
+
+   for(let i=0;i<count;i++){
+       const actualText=await suggestions.nth(i).textContent();
+       console.log(actualText)
+
+       if(actualText==expectedText){
+         await suggestions.nth(i).click();
+         break;
+       }
+
+   }
+
+   await page.waitForTimeout(4000)
+
+   await page.locator("//span[text()='Further reading']").click();
+   
+});
 
