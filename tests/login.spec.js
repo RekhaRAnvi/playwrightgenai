@@ -202,3 +202,17 @@ test ('TC 09 -File upload example', async ({page})=>{
 
 });
 
+test('TC 10 - Handling simple alert in playwright', async ({page})=>{
+
+   await page.goto("https://the-internet.herokuapp.com/javascript_alerts");
+   
+   page.on('dialog', async dialog=>{
+     await  dialog.accept();
+    })
+
+   await page.locator("//button[text()='Click for JS Alert']").click();
+
+
+   
+})
+
