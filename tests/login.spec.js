@@ -191,3 +191,14 @@ test('TC 08 Browser context', async ({browser})=>{
 
 } );
 
+test ('TC 09 -File upload example', async ({page})=>{
+
+   await page.goto("https://the-internet.herokuapp.com/upload");
+   await page.locator("//input[@id='file-upload']").setInputFiles("testdata/concepts.txt");
+   await page.locator("//input[@id='file-submit']").click();
+   await page.waitForTimeout(5000);
+
+   await expect(page.locator("//h3")).toBeVisible();
+
+});
+
