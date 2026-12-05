@@ -83,3 +83,23 @@ test.only('TC 02-Dropdown example', async ({ page }) => {
    await page.waitForTimeout(2000);
 
 });
+test('TC 03 - Assertion examples', async ({page})=>{
+   //implementation  
+   // launch url
+   await page.goto("https://www.saucedemo.com/");
+  
+   // enter username
+   await page.locator("//input[@id='user-name']").fill("standard_user");
+   // enter password 
+   await page.locator("//input[@name='password']").fill("secret_sauce");
+   // click on login button
+   await page.locator("//input[@type='submit']").click();
+   await page.waitForTimeout(5000);
+
+   await  expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+   
+   await expect(page.locator("//div[text()='Swag Labs']")).toBeVisible();
+
+   await expect(page.locator("//span[text()='Products']")).toHaveText("Products");
+
+})
