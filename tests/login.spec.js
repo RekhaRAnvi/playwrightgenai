@@ -1,4 +1,4 @@
-// login using valid username and password
+// login using valid username and password to verify
 
 import { test ,expect} from '@playwright/test';
 //implementation
