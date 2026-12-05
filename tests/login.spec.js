@@ -162,4 +162,12 @@ test("TC 06- auto suggestive dropdown", async ({page})=>{
    await page.locator("//span[text()='Further reading']").click();
    
 });
+test("@visual testing TC 07 - Visual Testing in instagram", async ({page})=>{
+
+   await page.goto("https://playwright.dev/");
+   await expect(page).toHaveTitle("Fast and reliable end-to-end testing for modern web apps | Playwright");
+   await page.waitForTimeout(5000)
+   expect(await page.screenshot()).toMatchSnapshot("playwright.png")
+
+});
 
