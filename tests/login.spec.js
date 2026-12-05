@@ -120,4 +120,19 @@ test("TC 04 -Navigation methods in playwright", async ({page})=>{
    await page.goForward();
    await page.waitForTimeout(2000);
 
-})
+});
+
+test("TC 05- keyboard events in playwright", async ({page})=>{
+   await page.goto("https://www.saucedemo.com/");
+   await page.locator("//input[@id='user-name']").fill("standard_user");
+   //await page.pause();
+   await page.keyboard.press("Tab");
+   await page.locator("//input[@name='password']").fill("secret_sauce");
+
+   
+   await page.keyboard.press("Enter");
+   await  expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+});
+
+
+
