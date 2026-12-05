@@ -214,5 +214,20 @@ test('TC 10 - Handling simple alert in playwright', async ({page})=>{
 
 
    
+});
+
+test('TC 11 - Handling confirm box ---dismiss in playwright', async ({page})=>{
+
+   await page.goto("https://the-internet.herokuapp.com/javascript_alerts");
+   
+
+   page.on('dialog', async dialog=>{
+     await  dialog.dismiss();
+    })
+
+   await page.locator("//button[text()='Click for JS Confirm']").click();
+
+
 })
+
 
