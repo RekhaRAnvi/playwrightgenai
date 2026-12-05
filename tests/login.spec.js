@@ -103,3 +103,21 @@ test('TC 03 - Assertion examples', async ({page})=>{
    await expect(page.locator("//span[text()='Products']")).toHaveText("Products");
 
 })
+
+test("TC 04 -Navigation methods in playwright", async ({page})=>{
+   await page.goto("https://playwright.dev/");
+   await page.locator("//a[text()='Get started']").click();
+
+   await page.waitForTimeout(2000);
+   await page.goBack();
+   await page.waitForTimeout(2000);
+   await page.goForward();
+   await page.waitForTimeout(2000);
+   await page.reload();
+   await page.waitForTimeout(2000);
+   await page.goBack();
+   await page.waitForTimeout(2000);
+   await page.goForward();
+   await page.waitForTimeout(2000);
+
+})
