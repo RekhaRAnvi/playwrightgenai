@@ -240,6 +240,30 @@ test('TC 12 -Handling prompt box using playwright ', async ({page})=>{
 
     await page.locator("//button[text()='Click for JS Prompt']").click();    
 
-})
+});
+
+test('TC 13 - Handling tables in playwright', async ({page})=>{
+   await page.goto("https://demoqa.com/webtables");
+   await page.waitForTimeout(3000);
+   let rows=await page.locator("//table/tbody/tr/td");
+
+   console.log("total number of rows in a table is" + await rows.count());
+
+   for(let i=0; i< await rows.count();i++){
+      let rowtext=await rows.nth(i).textContent();
+      console.log(rowtext)
+   }
+
+});
+
+test('TC 14 - iframe', async ({page})=>{
+
+    await page.goto("https://www.w3schools.com/html/html_iframe.asp");
+    const iframe=page.frameLocator("//iframe[@title='W3Schools HTML Tutorial']");
+    await iframe.locator("//span[text()='Sign In']").click();
+    await page.waitForTimeout(3000)
+
+
+});
 
 
