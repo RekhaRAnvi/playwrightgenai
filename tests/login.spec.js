@@ -2,7 +2,7 @@
 
 import { test ,expect} from '@playwright/test';
 //implementation
-test.only('TC 01-login to sauce labs with valid username and password', async ({ page }) => {
+test.only('@smoke TC 01-login to sauce labs with valid username and password', async ({ page }) => {
     //launch url
    await page.goto('https://www.saucedemo.com/');
    //enter username
@@ -58,7 +58,7 @@ test.only('TC 01-login to sauce labs with valid username and password', async ({
    // await page.waitForTimeout(2000);  
 });
 
-test.only('TC 02-Dropdown example', async ({ page }) => {
+test.only('@regression TC 02-Dropdown example', async ({ page }) => {
     //launch url
    await page.goto('https://www.saucedemo.com/');
    //enter username
@@ -263,7 +263,34 @@ test('TC 14 - iframe', async ({page})=>{
     await iframe.locator("//span[text()='Sign In']").click();
     await page.waitForTimeout(3000)
 
+});
+
+test('TC 15 - Handling basic auth' , async ({page})=>{
+
+    const context = await browser.newContext({
+        httpCredentials:{
+            username:'admin',
+            password:'admin'
+
+        }
+    });
+
+    const page= await context.newPage();
+    await page.goto("https://the-internet.herokuapp.com/basic_auth");
+    await page.waitForTimeout(3000)
+});
+
+test('TC 16 - Move hover' , async({page})=>{
+    
+    await page.goto("https://paytm.com/");
+    await page.locator("//li[text()='Paytm for Business']").hover();
+    await page.waitForTimeout(4000);
 
 });
+
+test('TC 17 - Handling scroll down in playwright' , async({page})=>{
+
+}
+
 
 
