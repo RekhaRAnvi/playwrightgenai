@@ -2,7 +2,7 @@
 
 import { test ,expect} from '@playwright/test';
 //implementation
-test.only('@smoke TC 01-login to sauce labs with valid username and password', async ({ page }) => {
+test ('@smoke TC 01-login to sauce labs with valid username and password', async ({ page }) => {
     //launch url
    await page.goto('https://www.saucedemo.com/');
    //enter username
