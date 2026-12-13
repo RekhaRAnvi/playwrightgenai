@@ -265,32 +265,4 @@ test('TC 14 - iframe', async ({page})=>{
 
 });
 
-test('TC 15 - Handling basic auth' , async ({page})=>{
-
-    const context = await browser.newContext({
-        httpCredentials:{
-            username:'admin',
-            password:'admin'
-
-        }
-    });
-
-    const page= await context.newPage();
-    await page.goto("https://the-internet.herokuapp.com/basic_auth");
-    await page.waitForTimeout(3000)
-});
-
-test('TC 16 - Move hover' , async({page})=>{
-    
-    await page.goto("https://paytm.com/");
-    await page.locator("//li[text()='Paytm for Business']").hover();
-    await page.waitForTimeout(4000);
-
-});
-
-test('TC 17 - Handling scroll down in playwright' , async({page})=>{
-
-}
-
-
 
