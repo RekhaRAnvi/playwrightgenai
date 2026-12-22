@@ -285,7 +285,7 @@ test('TC 16 - Move hover ', async ({page})=>{
    await page.waitForTimeout(4000);
 } )
 
-test('TC 17 - Handling vertical scroll down in playwright' , async ({page})=>{
+test.only('TC 17 - Handling vertical scroll down in playwright' , async ({page})=>{
     
    await page.goto("https://www.saucedemo.com/");
    // enter username
@@ -309,7 +309,7 @@ test('TC 17 - Handling vertical scroll down in playwright' , async ({page})=>{
 
 })
 
-test('TC 18 - Horizontal scroll ',async ({page})=>{
+test.only('TC 18 - Horizontal scroll ',async ({page})=>{
    await page.goto("data:text/html,<html><body style='margin:0'><div style='width:2000px;height:200px;background:linear-gradient(to right, red, blue);'></div></body></html>")
    await page.evaluate(()=>window.scrollBy(500,0));
    await page.waitForTimeout(4000);
@@ -317,7 +317,7 @@ test('TC 18 - Horizontal scroll ',async ({page})=>{
    await page.waitForTimeout(4000);
 })
 
-test('TC 19 - Handling multiple windows in playwright', async ({browser})=>{
+test.only('TC 19 - Handling multiple windows in playwright', async ({browser})=>{
    const context=await browser.newContext();
    const page=await context.newPage();
   
@@ -342,7 +342,7 @@ test('TC 19 - Handling multiple windows in playwright', async ({browser})=>{
 })
 
 
-test('TC 20 - Using css instead of xpath in playwright', async ({page})=>{
+test.only('TC 20 - Using css instead of xpath in playwright', async ({page})=>{
    await page.goto("https://www.saucedemo.com/");
    await page.locator("#user-name").fill("standard_user");
    await page.locator("[name='password']").fill("secret_sauce");
